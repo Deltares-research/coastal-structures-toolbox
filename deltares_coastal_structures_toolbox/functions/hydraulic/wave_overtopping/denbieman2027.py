@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import os
 import pickle
+import warnings
 
 import mapie  # noqa
 import numpy as np
@@ -132,13 +133,13 @@ def run_XGB_conformal(
     tan_alpha_f: float | npt.NDArray[np.float64],
     trained_weights_dir: str = "",
     trained_weights_name: str = "mapie_QR_model_XGB_v74_CI_90.pickle",
-) -> tuple[np.ndarray, np.ndarray]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Predict with the XGBcr conformal overtopping model described by Den Bieman & Van Gent (2027)
 
     Important: to use this function, the trained weights for the XGBcr Overtopping model must first
     be downloaded and saved locally in a directory to be supplied via the "trained_weights_dir"
     keyword. These trained weights are freely available here:
-        TODO DOI
+        https://doi.org/10.4121/0bd8e10c-f175-4ab4-82d8-364ef733e1c3
 
     The XGBcr conformal overtopping model both predicts the expected mean wave overtopping
     discharge and provides the boundaries of the associated 90% confidence intervals. Note that
@@ -189,10 +190,13 @@ def run_XGB_conformal(
 
     Returns
     -------
-    tuple[np.ndarray, np.ndarray]
+    tuple[np.ndarray, np.ndarray, np.ndarray]
         The first array contains the predicted (50th percentile) mean wave overtopping discharge
-        q (m^3/s/m).The second array contains the corresponding boundaries of the 90% confidence
+        q (m^3/s/m).
+        The second array contains the corresponding boundaries of the 90% confidence
         intervals for the predicted overtopping discharges.
+        The last array contains booleans to indicate whether quantile crossing occurred, where
+        True indicates occurrence for that particular input combination.
     """
 
     # Create input dataframe for the model
@@ -238,7 +242,20 @@ def run_XGB_conformal(
         (q_confidence_interval_lower, q_confidence_interval_upper)
     )
 
-    return q_prediction, q_confidence_interval
+    quantile_crossing = (q_confidence_interval_upper < q_prediction) * (
+        q_prediction < q_confidence_interval_lower
+    )
+
+    if np.any(quantile_crossing):
+        warnings.warn(
+            "Quantile crossing occurred for the input combinations with the following indices: "
+            f"{np.where(quantile_crossing)[0]}. "
+            "This indicates that the predicted lower bound of the confidence interval "
+            "is greater than the predicted mean or the predicted mean is greater than the upper "
+            "bound of the confidence interval."
+        )
+
+    return q_prediction, q_confidence_interval, quantile_crossing
 
 
 def run_XGB_bootstrap(
@@ -266,7 +283,7 @@ def run_XGB_bootstrap(
     Important: to use this function, the trained weights for the XGBrt Overtopping model must first
     be downloaded and saved locally in a directory to be supplied via the "trained_weights_dir"
     keyword. These trained weights are freely available here:
-        TODO DOI
+        https://doi.org/10.4121/7417fc28-7743-48eb-b46c-a3164c8351ed
 
     The XGBrt bootstrapped overtopping model both predicts the expected mean wave overtopping
     discharge and provides the boundaries of an associated confidence intervals, by default the
