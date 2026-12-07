@@ -1,6 +1,6 @@
 [project]
 name = "deltares_coastal_structures_toolbox"
-version = "1.2.0"
+version = "1.2.1"
 description = "A Python toolbox with (empirical) formulas for the design of Coastal Structures."
 authors = [
     {name = "Joost den Bieman",email = "joost.denbieman@deltares.nl"},
@@ -8,7 +8,7 @@ authors = [
 ]
 license = "GPL-3.0-or-later"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dependencies = [
     "numpy (>=2.2.3)",
     "deltares-wave-toolbox (>=1.1.2)",
@@ -16,6 +16,7 @@ dependencies = [
     "matplotlib (>=3.10.0)",
     "pandas (>=2.3.1)",
     "pillow (>=13.0.0)",
+    "soupsieve (>=4.0.0)",
     "xgboost (>=3.0.3)"
 ]
 
