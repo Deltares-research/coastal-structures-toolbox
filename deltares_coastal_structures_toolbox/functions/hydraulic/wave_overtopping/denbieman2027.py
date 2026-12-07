@@ -36,7 +36,7 @@ def create_and_scale_input(
     have been trained.
 
     For more details, see Den Bieman & Van Gent (2027), which is available here:
-        TODO DOI
+        https://doi.org/10.1016/j.coastaleng.2026.105209
 
     Parameters
     ----------
@@ -147,7 +147,7 @@ def run_XGB_conformal(
     the XGBrt bootstrapped model (run_XGB_bootstrap function).
 
     For more details, see Den Bieman & Van Gent (2027), which is available here:
-        TODO DOI
+        https://doi.org/10.1016/j.coastaleng.2026.105209
 
     Parameters
     ----------
@@ -293,7 +293,7 @@ def run_XGB_bootstrap(
     conformal model, as it needs to load and predict with 500 individual models.
 
     For more details, see Den Bieman & Van Gent (2027), which is available here:
-        TODO DOI
+        https://doi.org/10.1016/j.coastaleng.2026.105209
 
     Parameters
     ----------
