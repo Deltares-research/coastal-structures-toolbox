@@ -242,7 +242,7 @@ def run_XGB_conformal(
         (q_confidence_interval_lower, q_confidence_interval_upper)
     )
 
-    quantile_crossing = (q_confidence_interval_upper < q_prediction) * (
+    quantile_crossing = (q_confidence_interval_upper < q_prediction) | (
         q_prediction < q_confidence_interval_lower
     )
 
@@ -363,8 +363,7 @@ def run_XGB_bootstrap(
     )
 
     # fixed number of bootstraps in the trained XGBrt model
-    # number_of_bootstraps = 500
-    number_of_bootstraps = 5
+    number_of_bootstraps = 500
 
     y_prediction_all = np.zeros((number_of_bootstraps, input_dataframe.shape[0]))
 
